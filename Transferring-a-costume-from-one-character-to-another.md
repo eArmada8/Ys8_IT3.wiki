@@ -8,7 +8,7 @@ You want to know how to get a model into Blender and through the compilation pro
 
 Please understand that this is an advanced skill and you should already know how to use Blender and make basic modifications; I recommend also learning how to make basic texture modifications although this is not strictly needed.  Also, I highly recommend understanding the basics of skeletal animation and weight transfer, or parts of this tutorial will seem like black magic and troubleshooting will be difficult.  If you've never watched ["3DMigoto Costume Mod Tutorial for Fairy Tail (PC)"](https://www.youtube.com/watch?v=z2nvJzkwHHQ) by Ikaros, watch it.
 
-*NOTE: This tutorial relies on getting every step correctly.  Be sure to save often.  I recommend saving into a new .blend file every major section or so, because Blender's undo history does not go back very far when working on big projects like this.
+*NOTE: This tutorial relies on performing every step correctly.  Be sure to save often.  I recommend saving into a new .blend file every major section or so, because Blender's undo history does not go back very far when working on big projects like this.*
 
 ## Importing the models
 
@@ -74,7 +74,7 @@ Select the Rotate tool (Press Shift-Spacebar followed by R, or select the tool f
 
 ![](https://github.com/eArmada8/Ys8_IT3/blob/main/doc/transplant_tutorial_img/02_06.png)
 
-*Note: You might notice in my screenshot above that only one arm is raising...  That's because I literally discovered X-axis Mirror as I'm writing this.  BUT it is useful to know how to do precise movements when the mirror doesn't work.  Whenever you perform any sort of transforms (translate, rotate, scale), you'll see the degree of movement in the upper left.  You can type in how much you want to move.  For example, in this case, I would type -16.8 degrees on the left and 16.8 degrees on the right to have perfectly symmetrical movements.  This is also very useful for transferring multiple costumes, as you can repeat the same movements across multiple models without having to measure repetitively.
+*Note:* You might notice in my screenshot above that only one arm is raising...  That's because I literally discovered X-axis Mirror as I'm writing this.  BUT it is useful to know how to do precise movements when the mirror doesn't work.  Whenever you perform any sort of transforms (translate, rotate, scale), you'll see the degree of movement in the upper left.  You can type in how much you want to move.  For example, in this case, I would type -16.8 degrees on the left and 16.8 degrees on the right to have perfectly symmetrical movements.  This is also very useful for transferring multiple costumes, as you can repeat the same movements across multiple models without having to measure repetitively.
 
 You will notice when viewing from the side that Juna's body is also too far forward (on the Z axis).  Let's move her body backwards.  To view the body perfectly from the side, we can use one of the 2D presets.  Press Ctrl-Numpad3, or click on the -X red bubble in the upper right corner of the 3D Viewport.
 
@@ -82,7 +82,7 @@ Select the `Root` bone.  Select the Move tool (Press Shift-Spacebar followed by 
 
 ![](https://github.com/eArmada8/Ys8_IT3/blob/main/doc/transplant_tutorial_img/02_07.png)
 
-*Note: Here I'm using the mid-torso and waistline as a guide.  Since the body shape is different, there is no perfect position, but I chose a position that will minimize sculpting.  I do not plan to transfer the thigh holster so I ignored it (but of course you can transfer that detail if you like) and I also ignored the boots because we will move those separately later.
+*Note: Here I'm using the mid-torso and waistline as a guide.  Since the body shape is different, there is no perfect position, but I chose a position that will minimize sculpting.  I do not plan to transfer the thigh holster so I ignored it (but of course you can transfer that detail if you like) and I also ignored the boots because we will move those separately later.*
 
 The costume is now ready to be separated from Juna's model.
 
