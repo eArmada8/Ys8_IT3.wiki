@@ -278,6 +278,8 @@ First, let's take care of the textures themselves.  Notice for the body shader, 
 
 We need to figure out which textures that we need.  Look in the Shading workspace, and click on each individual material in the Outliner.  Notice here for `chr011_kinzoku_collada-Skinned` (used for `c005y_mesh_07`), in the "BASE COLOR" node, that the material uses `chr011_02_conv.dds`.  Also notice that the material uses "Ping Pong" (MIRRORED_REPEAT) on the X-axis, and "Wrap" (REPEAT) on the Y-axis - we will need this for later.
 
+![](https://github.com/eArmada8/Ys8_IT3/blob/main/doc/transplant_tutorial_img/09_03.png)
+
 Open `chr011_02_conv.dds`, and save it as a new .dds file.  I named it `p005x2.dds` as Ys VIII does not seem to like long filenames for some reason.  Use these settings:  BC7 UNORM (Linear, not sRBG) format, without mipmaps.
 
 ![](https://github.com/eArmada8/Ys8_IT3/blob/main/doc/basic_tutorial_img/05_03.png)
