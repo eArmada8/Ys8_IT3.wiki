@@ -403,7 +403,7 @@ The script will make a backup of c005y.it3, and spit out a new c005y.it3.  Later
 
 ## Creating a new costume DLC item
 
-Replacing costumes works fine, but it is nicer to create a new item.  Let's create a new custom DLC item that can be activated from within the menu.
+Replacing costumes works fine, but it is nicer to create a new item.  Let's create a new custom DLC item that can be activated from within the menu.  These instructions were written with Ys VIII but Ys IX instructions will also be placed in-line.
 
 We will need 2 tools for this, [YsVIII-tools](https://github.com/yosh778/YsVIII-tools/releases) by yosh778 and [Septluxian Scope](https://github.com/Kyuuhachi/Septluxian-Scope/archive/refs/heads/main.zip) by Kyuuhachi.
 
@@ -411,9 +411,13 @@ Additionally, (for the Steam version only, not the GOG version), we will need to
 
 *Note: If you are using the DLC unlocker mod from Nexus, then you already have the modified ys8.exe.*
 
+> No such modification is needed for Ys IX (ys9.exe).
+
 We will need two item IDs, and a DLC ID.  First, let's obtain the item IDs.  Open up `{Ys VIII folder}/text/en/item.csv`.  You will see all the item entries.
 
 ![](https://github.com/eArmada8/Ys8_IT3/blob/main/doc/transplant_tutorial_img/11_01.png)
+
+> For Ys IX, open `{Ys IX folder}/text_en/item.csv`.  *Note that while it is possible to edit Ys VIII's item.csv and see the changes reflected in-game, Ys IX actually uses item.tbb which is the compiled binary form of item.csv.  I have not checked but it is possible that Ys IX's item.csv is not fully accurate to item.tbb.*
 
 These items say DLC, but they are already in use by assigned DLC (well, most of them).
 
@@ -423,15 +427,19 @@ Here are some truly empty item IDs.  They are scattered all over the table.  We 
 
 ![](https://github.com/eArmada8/Ys8_IT3/blob/main/doc/transplant_tutorial_img/11_03.png)
 
-Next, we need a DLC ID, and we also need a template DLC.  Here we can see all the DLC, which are named `YS08JPDLC00Nxxxx`.  We need a new Nxxxx number, I will use N0032 for my example mod.
+Next, we need a DLC ID, and we also need a template DLC.  Here in `{Ys VIII folder}/dlc` we can see all the DLC, which are named `YS08JPDLC00Nxxxx`.  We need a new Nxxxx number, I will use N0032 for my example mod.
 
 ![](https://github.com/eArmada8/Ys8_IT3/blob/main/doc/transplant_tutorial_img/11_04.png)
+
+> For Ys IX, the DLC are located in `{Ys IX folder}/debug/dlc_us`, or `{Ys IX folder}/debug/dlc` if you are playing in the Japanese language.
 
 We also need a sample folder to work from.  I will copy `YS08JPDLC00N0000` to use.  Copy that folder into a temporary work folder.  Rename it to your new DLC ID, in my case `YS08JPDLC00N0032`
 
 First, notice this folder has three folders, `en`, `fr` and `jp`.  We will deal with those last.  Next, there is an `init.txt`.  Delete that file, we do not need it.
 
 ![](https://github.com/eArmada8/Ys8_IT3/blob/main/doc/transplant_tutorial_img/11_05.png)
+
+> For Ys IX, instead of three folders, the init.txt files are in the base folder, named `init.txt` for Japanese, `init_en.txt` for English, and `init_fr.txt` for Japanese.  
 
 We will work on the `dlc.xai` next.  These steps will seem a bit funny, but YsVIII-tools is not capable of truly unpacking and repacking these files in a way that the game will accept, so we need to preserve the header of the original file.
 
@@ -447,7 +455,11 @@ From YsVIII-tools, put xai.exe and unxai.exe in the folder with dlc.xai.  Run `u
 
 ![](https://github.com/eArmada8/Ys8_IT3/blob/main/doc/transplant_tutorial_img/11_08.png)
 
-Inside the dlc folder, there are 3 folders, `chr/pc/`, `script` and `text`.  First, the easy thing.  Delete `/dlc/chr/pc/c005d.it3` which is Adol in Silver Armor (remember we changed the name with hex editing).  Rename the `c005y.it3` file that we made (which we first renamed to `c005_p.it3` for testing), which is the true Dana in Thors Uniform model, and put it in `/dlc/chr/pc/`.
+Inside the dlc folder, there are 3 folders, `chr/pc/`, `script` and `text`.
+
+>  For Ys IX, depending on which file you are modifying, instead of three folders, there are four.  In the English / French DLC file, there is a `script` and `script_fr`.  In the Japanese DLC, there is a `script` folder only.
+
+First, the easy thing.  Delete `/dlc/chr/pc/c005d.it3` which is Adol in Silver Armor (remember we changed the name with hex editing).  Rename the `c005y.it3` file that we made (which we first renamed to `c005_p.it3` for testing), which is the true Dana in Thors Uniform model, and put it in `/dlc/chr/pc/`.
 
 Next, edit `dlc/text/eqpath.txt`.  You can see it binds item 330 (the Silver Armor) to `c000f.it3`, when item 330 is equipped by Adol.
 
@@ -456,6 +468,8 @@ Next, edit `dlc/text/eqpath.txt`.  You can see it binds item 330 (the Silver Arm
 Let's change it to bind item 831 (our new costume) to `c005d.it3`, when equipped by Dana.  (Her name must be in upper case.  All the names are defined specifically in `{Ys VIII folder}/inc/mons.h`.)
 
 ![](https://github.com/eArmada8/Ys8_IT3/blob/main/doc/transplant_tutorial_img/11_10.png)
+
+> For Ys IX, know that `mons.h` uses true names, not Monstrum names.  *The true names are spoilers*, although I would think that anyone making DLC costumes for a character would have gotten far enough into the game to know the true name of that character.
 
 Extract Septluxian Scope into a working directory somewhere.  Copy `dlc/scripts/item_dlc.bin` to your Septluxian Scope directory.  Run `python main item_dlc.bin` and it will decode the script into a file called item_dlc.7l.
 
@@ -470,6 +484,8 @@ Replace the two locations with item 840 with our new DLC item 832, and the two l
 ![](https://github.com/eArmada8/Ys8_IT3/blob/main/doc/transplant_tutorial_img/11_13.png)
 
 Run `python main.py item_dlc.7l` and Septluxian Scope will compile the script back into binary form (item_dlc.bin).  Copy item_dlc.bin back into `dlc/scripts/`, overwriting the original.
+
+> For Ys IX, also replace the file in `dlc/scripts_fr/`.
 
 The xai file is ready to be repackaged.  Run `xai.exe dlc dlc.xai original_dlc.xai`, which will repack the `dlc` folder into `dlc.xai` and copy the functioning header from `original_dlc.xai` into the new archive.
 
@@ -489,7 +505,11 @@ Here is my modified `init.txt`.
 
 Copy the file to `/fr/init.txt` and `/jp/init.txt`, overwriting the originals.  (If you are feeling kind, feel free to translate them.)
 
+> For Ys IX, edit `/init_en.txt` instead of `/en/init.txt`.  Copy that file to `/init_fr.txt` and `/init.txt`, again you can translate your files into French and Japanese if desired.
+
 Your DLC is done!  Copy it into `{Ys VIII folder}/dlc/` and load up your game.  If everything worked, you will be able to redeem and use your DLC costume!
+
+> For Ys IX, copy into `{Ys IX folder}/debug/dlc_us` and `{Ys IX folder}/debug/dlc`.
 
 ![](https://github.com/eArmada8/Ys8_IT3/blob/main/doc/transplant_tutorial_img/11_17.png)
 
