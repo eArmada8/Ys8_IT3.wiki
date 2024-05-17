@@ -1,6 +1,6 @@
 # Modifying materials (textures and shaders)
 
-This is a deep dive on materials and how to change shaders.  If you just want to change a texture, please refer to the [basic modding tutorial](https://github.com/eArmada8/Ys8_IT3/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  The second half of this tutorial on obtaining UV (texture coordinate) maps is [here](#uv-maps-and-partial-texture-transplant).
+This is a deep dive on materials and how to change shaders.  If you just want to change a texture, please refer to the [basic modding tutorial](https://github.com/eArmada8/Ys8_IT3/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  The second half of this tutorial has a link to [a tutorial on obtaining UV (texture coordinate) maps](#uv-maps-and-partial-texture-transplant), a [discussion about specular maps](#the-specular-maps), and a [discussion about transparency](#transparency-and-the-order-of-materials).
 
 ## Understanding materials
 
