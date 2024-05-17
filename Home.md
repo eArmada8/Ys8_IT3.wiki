@@ -7,7 +7,7 @@
 - [Manipulating the skeleton](https://github.com/eArmada8/Ys8_IT3/wiki/Manipulating-the-skeleton)
   - How to rig the skeleton for weight painting.
 - [Modifying materials (textures and shaders)](https://github.com/eArmada8/Ys8_IT3/wiki/Modifying-materials-(textures-and-shaders))
-  - How to change the shader parameters (including texture UV sampling) or swap shaders out entirely.
+  - How to change the shader parameters (including texture UV sampling) or swap shaders out entirely.  Also there is a brief discussion about making the specular maps, and the issue of submesh order and transparency.
 - [Basic Mesh Transfer Tutorial](https://github.com/eArmada8/Ys8_IT3/wiki/Basic-Mesh-Transfer-Tutorial)
   - How to transfer assets from one model to another.
 - [Transferring a costume from one character to another](https://github.com/eArmada8/Ys8_IT3/wiki/Transferring-a-costume-from-one-character-to-another)
