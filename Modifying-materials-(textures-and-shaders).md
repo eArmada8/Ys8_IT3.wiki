@@ -45,39 +45,39 @@ Looking in `materials_metadata.json`, in the `c005_ps4_main2` section underneath
 
 ``` 
         "material_parameters": {
-			"c005n_base": {
-				"MATM_flags": 65793,
-				"MATE_flags": 65793,
-				"unk0": [
-					92,
-					0,
-					1,
-					0,
-					0,
-					2,
-					0
-				],
-				"parameters": [
-					[
-						0.8820000290870667,
-						0.6557745933532715,
-						0.5530139803886414,
-						2.0
-					],
+            "c005n_base": {
+                "MATM_flags": 65793,
+                "MATE_flags": 65793,
+                "unk0": [
+                    92,
+                    0,
+                    1,
+                    0,
+                    0,
+                    2,
+                    0
+                ],
+                "parameters": [
+                    [
+                        0.8820000290870667,
+                        0.6557745933532715,
+                        0.5530139803886414,
+                        2.0
+                    ],
 
 ...continued...
 
-				],
-				"textures": [
-					{
-						"name": "p0052",
-						"flags": [
-							1,
-							0,
-							0,
-							0
-						]
-					},
+                ],
+                "textures": [
+                    {
+                        "name": "p0052",
+                        "flags": [
+                            1,
+                            0,
+                            0,
+                            0
+                        ]
+                    },
 
 ...continued...
 ```
