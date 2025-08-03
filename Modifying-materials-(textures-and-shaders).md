@@ -2,6 +2,21 @@
 
 This is a deep dive on materials and how to change shaders.  If you just want to change a texture, please refer to the [basic modding tutorial](https://github.com/eArmada8/Ys8_IT3/wiki/Basic-Modding-Tutorial#basic-texture-replacement).  The second half of this tutorial has a link to [a tutorial on obtaining UV (texture coordinate) maps](#uv-maps-and-partial-texture-transplant), a [discussion about specular maps](#the-specular-maps), and a [discussion about transparency](#transparency-and-the-order-of-materials).
 
+## Texture formats
+
+The Ys games can be pretty particular about which type of textures they use.  All of the games modded with this toolset use the .itp extension for textures, but there are 3 formats (*a.k.a.* revisions), which we call ITP revision 1, 2 and 3.    [Cradle](https://github.com/Aureole-Suite/Cradle/releases/) can be used to generate all three formats, but you must supply the correct source format.
+
+The games require the correct format of ITP in their IT3 files.  These are the known formats:
+
+| Game                       | Format   | Image supplied to Cradle |
+| -------------------------- | -------- | ------------------------ |
+| Ys SEVEN (unconfirmed)     | Rev 1    | .png file                |
+| Ys Memories of Celceta     | Rev 2    | BC1 or BC3 .dds file     |
+| Ys VIII Lacrimosa of Dana  | Rev 3    | BC7 .dds file*           |
+| Ys IX Monstrum Nox         | Rev 3    | BC7 .dds file*           |
+
+*Note that ys8_it3_import_assets.py is capable of generating ITP rev 3 from BC7 .dds files.*
+
 ## Understanding materials
 
 Materials are the combination of textures and a shader set (a sequence of small programs used by the GPU to draw the object, most often a vertex shader and a pixel shader but there may be others).  The shaders will apply the textures to the object, and then modify the appearance (e.g. applying shininess and transparency).  We can change textures but *shaders cannot be directly modified*.  We can exchange one shader set for another, however.  For a deep discussion on why shaders cannot be (easily) directly modified, [please refer to this tutorial](https://github.com/Trails-Research-Group/Doc/wiki/How-to:-Import-custom-models-to-Cold-Steel-IV).
