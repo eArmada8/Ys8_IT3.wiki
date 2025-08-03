@@ -102,6 +102,8 @@ Deleting the entire c005_ps4_main2_08.vb is less than satisfactory, since we los
 
 This time I will change the color of Dana's outfit, which we can see in Blender is c005_ps4_main2_00.vb.
 
+*NOTE: For Ys VIII (and IX), the ipmort script can accept BC7 .dds directly.  For other games, see [here](https://github.com/eArmada8/Ys8_IT3/wiki/Modifying-materials-(textures-and-shaders)#texture-formats).*
+
 ![](https://github.com/eArmada8/Ys8_IT3/blob/main/doc/basic_tutorial_img/05_01.png)
 
 1. Open c005_ps4_main2_00.material in a text editor such as Notepad.  We can see that the material is called "c005n_base", and the primary texture (always listed first) is `p0052`.  The export tool extracted this already to `c005_p/textures/p0052.dds`.
