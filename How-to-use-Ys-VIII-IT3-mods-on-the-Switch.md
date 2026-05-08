@@ -44,4 +44,4 @@ This can take a while if you do not have an SSD - be sure to wait until you see 
 
 5. Transfer `data.dat` to your Switch.  It belongs in `sd:/atmosphere/contents/01007F200B0C0000/romfs/data.dat`  Drag-and-drop copy will fail if your SD card is in FAT32 format however, so use FTP to DBI.  DBI has an FTP server, connect to it with FTP software such as [FileZilla](https://filezilla-project.org/) and transfer the file this way; DBI will automatically split the file into chunks in a way that is invisible to the Switch hardware.
 
-6. Full reboot the Switch before testing the game.  Do not only close and reopen the game.  If the game crashes immediately on loading, then `data.dat` is corrupt.  If it crashes when loading the modded character, then the modded .it3 file is the issue.
+6. Close and reopen the game to test your new `data.dat`.  If the game crashes immediately on loading, then `data.dat` is corrupt.  If it crashes when loading the modded character, then the modded .it3 file is the issue.
