@@ -131,7 +131,7 @@ Thus, when you are creating your specular maps, aim for dark.  If you use [Norma
 
 ## Transparency and the order of materials
 
-Within a mesh, the game will render the submeshes in order from first to last.  This is not a common (or, quite frankly, acceptable) way to render meshes.  What this means for transparency is that objects behind the transparent object will be rendered only if they were processed *before* the transparent object.  Otherwise they will be invisible.
+Within a mesh, the game will render the submeshes in order from first to last.  What this means for transparency is that objects behind the transparent object will be rendered only if they were processed *before* the transparent object.  Otherwise they will be invisible.
 
 For example, here I have reversed the order of the materials in the right image such that the transparent weave was ordered first, instead of last, using the Material Properties panel to the right of the 3D Viewport.
 
